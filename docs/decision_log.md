@@ -84,3 +84,10 @@
 - Live engine checked against the backtest engine
     x September 2026 (one full holding period), all three live portfolios
     x largest NAV difference 4e-16 (rounding only): the live step reproduces the research engine
+
+## 14-12-2026
+- Daily job packaged as a Docker image (python:3.12-slim)
+    x image holds only the code the job needs: vportfolio and run_daily.py
+    x package versions pinned in requirements-live.txt, the versions the tests and the dry run passed with
+    x store, downloads and log live outside the container (volumes), so they survive each run
+    x checked on 2-3 November: same NAVs as the dry run
