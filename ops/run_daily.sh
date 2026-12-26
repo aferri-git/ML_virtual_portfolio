@@ -24,4 +24,14 @@ docker run --rm \
     -v "$PWD/logs:/app/logs" \
     vportfolio || fail "daily run" logs/daily.log
 
-tail -n 1 logs/daily.log | "$NOTIFY" "vportfolio ok"
+# backup: a dated copy of the store after every good run, keeping the last 14
+mkdir -p data/backup
+cp data/live/portfolio.duckdb "data/backup/portfolio_$(date -u +%F).duckdb"
+ls -1t data/backup/portfolio_*.duckdb | tail -n +15 | xargs -r rm --
+
+# summary email; on Saturdays it also carries the store, as the weekly off-server copy
+if [ "$(date -u +%u)" = "6" ]; then
+    tail -n 1 logs/daily.log | "$NOTIFY" "vportfolio ok (weekly backup attached)" --attach data/live/portfolio.duckdb
+else
+    tail -n 1 logs/daily.log | "$NOTIFY" "vportfolio ok"
+fi
