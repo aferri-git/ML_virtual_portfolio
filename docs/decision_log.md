@@ -91,3 +91,10 @@
     x package versions pinned in requirements-live.txt, the versions the tests and the dry run passed with
     x store, downloads and log live outside the container (volumes), so they survive each run
     x checked on 2-3 November: same NAVs as the dry run
+
+## 26-12-2026
+- Live job moved to a Google Cloud e2-micro (free tier, us-west1), run with the Docker image
+    x store copied from the laptop; the laptop copy retired so the record cannot split
+    x 14 to 24 December processed in one catch-up run on the server (the job was not run daily in that period)
+    x no decision or trade fell in the gap; the dry run showed catch-up and daily runs agree to ~1e-8
+    x dashboard to be a static site fed by summary files
