@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Daily job on the server, started by cron (see the crontab line below)
+# update the code, rebuild the image, run the job, then email a one-line summary or the error
+#
+# crontab (server time is UTC):  0 6 * * 2-6  /home/antonio/ML_virtual_portfolio/ops/run_daily.sh >> /home/antonio/cron.log 2>&1
+
+set -u
+cd "$HOME/ML_virtual_portfolio" || exit 1
+NOTIFY="$HOME/bin/notify"
+
+# email the last lines of a file with a failure subject, then stop
+fail() {
+    tail -n 40 "$2" 2>/dev/null | "$NOTIFY" "vportfolio FAILED: $1"
+    exit 1
+}
+
+mkdir -p logs data
+git pull --ff-only --quiet > logs/deploy.log 2>&1 || fail "git pull" logs/deploy.log
+docker build -t vportfolio . >> logs/deploy.log 2>&1 || fail "docker build" logs/deploy.log
+
+docker run --rm \
+    --user "$(id -u):$(id -g)" -e HOME=/tmp \
+    -v "$PWD/data:/app/data" \
+    -v "$PWD/logs:/app/logs" \
+    vportfolio || fail "daily run" logs/daily.log
+
+tail -n 1 logs/daily.log | "$NOTIFY" "vportfolio ok"
