@@ -1,8 +1,5 @@
 .envrc
-data/raw
-data/processed/
-data/live/
-data/dryrun/
+data/
 logs/
 __pycache__/
 .ipynb_checkpoints/
