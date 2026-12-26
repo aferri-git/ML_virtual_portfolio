@@ -97,4 +97,9 @@
     x store copied from the laptop; the laptop copy retired so the record cannot split
     x 14 to 24 December processed in one catch-up run on the server (the job was not run daily in that period)
     x no decision or trade fell in the gap; the dry run showed catch-up and daily runs agree to ~1e-8
-    x dashboard to be a static site fed by summary files
+    x dashboard to be a static site fed by summary file
+- Daily job scheduled on the server with cron: 06:00 UTC, Tuesday to Saturday (each run processes the previous US trading day)
+    x ops/run_daily.sh updates the code from main, rebuilds the image, runs the job, and emails the result
+    x an "ok" email every run, a "FAILED" email with the log on failure: a missing email means the job did not run
+    x sending through Gmail
+    x deploy on merge is covered by the git pull in the daily script: merged changes reach the server by the next run
