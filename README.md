@@ -4,7 +4,7 @@ In this project I intend to simulate a paper-trading portfolio using my own know
 
 The project will include a data pipeline, research elements and a web dashboard
 
-The workflow will be as follows: Ingestion -> Cleaning -> Features -> Models -> Paper Trader -> FastAPI -> Dashboard
+The workflow will be as follows: Ingestion -> Cleaning -> Features -> Models -> Paper Trader -> Dashboard
 
 I intend to use free resources to build this project. It will be developed locally, while the live paper portfolio will run on a VPS, updating daily and rebalancing monthly
 
