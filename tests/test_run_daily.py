@@ -17,12 +17,14 @@ def broken_download(end, start):
 
 def test_run(tmp_path):
     db, raw_folder = tmp_path / "store.duckdb", tmp_path / "raw"
-    settings = dict(start = "2021-06-01", raw_folder = raw_folder, data_start = "2019-01-01", portfolios = PORTFOLIOS)
+    settings = dict(start = "2021-06-01", raw_folder = raw_folder, data_start = "2019-01-01",
+                portfolios = PORTFOLIOS, summary_path = tmp_path / "summary.json")
     summary = run("2022-03-16", db, download = clean_download, **settings)
 
     # 1. always true: the store and the day's download file are created; the summary has the three parts
     assert db.exists() and (raw_folder / "yahoo_prices_2022-03-16.parquet").exists()
     assert set(summary.keys()) == {"run_date", "days", "navs"}
+    assert (tmp_path / "summary.json").exists()
 
     # 2. known answer: every day from the live start is processed, with a NAV for each portfolio
     assert summary["days"][0] == "2021-06-01" and summary["days"][-1] == "2022-03-15"
