@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Daily job on the server, started by cron (see the crontab line below)
-# update the code, rebuild the image, run the job, then email a one-line summary or the error
+# update the code, rebuild the image, run the job, back up the store, publish the dashboard data, email the result
 #
 # crontab (server time is UTC):  0 6 * * 2-6  /home/antonio/ML_virtual_portfolio/ops/run_daily.sh >> /home/antonio/cron.log 2>&1
 
@@ -28,6 +28,15 @@ docker run --rm \
 mkdir -p data/backup
 cp data/live/portfolio.duckdb "data/backup/portfolio_$(date -u +%F).duckdb"
 ls -1t data/backup/portfolio_*.duckdb | tail -n +15 | xargs -r rm --
+
+# publish the dashboard data to the dashboard-data branch
+cp data/summary/summary.json "$HOME/dashboard-data/summary.json"
+(
+    cd "$HOME/dashboard-data" &&
+    git add summary.json &&
+    { git diff --cached --quiet || git commit -q -m "data $(date -u +%F)"; } &&
+    git push -q
+) >> logs/deploy.log 2>&1 || fail "publish" logs/deploy.log
 
 # summary email; on Saturdays it also carries the store, as the weekly off-server copy
 if [ "$(date -u +%u)" = "6" ]; then
