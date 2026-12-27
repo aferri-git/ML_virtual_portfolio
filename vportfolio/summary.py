@@ -59,7 +59,7 @@ def build_summary(con, rf_daily, today, live_start = LIVE_START):
         ORDER BY portfolio, ticker
     """).df()
     summary["last_trades"] = [
-        {"date": str(row.trade_date), "portfolio": row.portfolio, "ticker": row.ticker,
+        {"date": pd.Timestamp(row.trade_date).date().isoformat(), "portfolio": row.portfolio, "ticker": row.ticker,
          "before": clean_number(row.weight_before, 4), "after": clean_number(row.weight_after, 4)}
         for row in trades.itertuples()]
     return summary

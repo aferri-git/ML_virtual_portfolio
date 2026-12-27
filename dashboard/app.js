@@ -35,16 +35,21 @@ function pct(x, digits = 1, signed = false) {
   return signed && x > 0 ? "+" + text : text.replace("-", "\u2212");
 }
 
+// dates arrive as "YYYY-MM-DD"; anything after the first ten characters (a time) is ignored
+function day(iso) {
+  return new Date(String(iso).slice(0, 10) + "T12:00:00Z");
+}
+
 function longDate(iso) {
-  return new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  return day(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
 
 function shortDate(iso) {
-  return new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+  return day(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 }
 
 function monthLabel(iso) {
-  return new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+  return day(iso).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
 }
 
 // tidy axis steps: 1, 2 or 5 times a power of ten
