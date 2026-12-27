@@ -12,15 +12,16 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from vportfolio import data, live, pipelines, store
-from vportfolio.params import LIVE_DB, LIVE_RAW, LIVE_START, ROOT, LIVE_PORTFOLIOS, DATA_START
+from vportfolio import data, live, pipelines, store, summary
+from vportfolio.params import LIVE_DB, LIVE_RAW, LIVE_START, ROOT, LIVE_PORTFOLIOS, DATA_START, SUMMARY_FILE
 
 LOG_FILE = ROOT / "logs" / "daily.log"
 
-# One daily run: download and check the prices, process them, update the store
+# One daily run: download and check the prices, process them, update the store and writes the dashboard summary
 ## returns a short summary: run date, days processed, latest NAVs
 def run(run_date, db_path = LIVE_DB, start = LIVE_START, raw_folder = LIVE_RAW,
-        download = data.download_raw, data_start = DATA_START, portfolios = LIVE_PORTFOLIOS):
+        download = data.download_raw, data_start = DATA_START, portfolios = LIVE_PORTFOLIOS,
+        summary_path = SUMMARY_FILE):
     raw = pipelines.download_pipeline(run_date, data_start, raw_folder, download)
     processed = pipelines.data_pipeline(raw)
     bench = data.benchmark_data(raw)
@@ -28,6 +29,8 @@ def run(run_date, db_path = LIVE_DB, start = LIVE_START, raw_folder = LIVE_RAW,
     try:
         done = live.daily_step(con, processed, bench, portfolios, start)
         navs = store.last_nav(con).set_index("portfolio")["nav"].round(4).to_dict()
+        dashboard = summary.build_summary(con, processed["rf_daily"], run_date, start)
+        summary.save_summary(dashboard, summary_path)
     finally:
         con.close()
     return {"run_date": str(run_date), "days": [d.date().isoformat() for d in done], "navs": navs}

@@ -58,3 +58,6 @@ LIVE_PORTFOLIOS = {
     "equal_weights": {"allocator": "equal_weights", "cap": 0.2,  "lookback": 504},
     "sixty_forty":   {"allocator": "sixty_forty",   "cap": None, "lookback": 1},
 }
+
+# Summary file for the dashboard
+SUMMARY_FILE = DATA / "summary" / "summary.json"
