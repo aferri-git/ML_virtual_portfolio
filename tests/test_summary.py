@@ -65,3 +65,4 @@ def test_build_summary(tmp_path):
     assert set(summary["portfolios"]["nco"]["holdings"]) == {"SPY", "AGG"}
     assert [t["ticker"] for t in summary["last_trades"]] == ["AGG", "SPY"]
     assert summary["updated"] == "2026-12-03"
+    assert summary["last_trades"][0]["date"] == "2026-12-01"
