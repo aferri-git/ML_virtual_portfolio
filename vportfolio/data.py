@@ -61,7 +61,7 @@ def make_rf_daily(irx, index):
 def estimate_costs(raw_data, tickers, overrides = COST_OVERRIDES):
     volume = (raw_data["Close"][tickers] * raw_data["Volume"][tickers]).loc[RESEARCH_START:RESEARCH_END].median()
     cost_bp = pd.cut(volume, bins=[0, 100e6, 1e9, float("inf")], labels=[10, 5, 2]).astype(int)
-    cost_bp[overrides] = 2
+    cost_bp[cost_bp.index.intersection(overrides)] = 2
     return cost_bp
 
 # Use yfinance libray to download them into a dataframe

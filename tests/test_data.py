@@ -5,7 +5,7 @@ import pandas as pd
 import numpy as np
 from vportfolio.data import split_prices, apply_fixes, make_returns, make_eligible, make_rebal_dates, make_rf_daily, estimate_costs, validate_raw, save_raw, benchmark_data
 from tests.helpers import calm_fake_raw, make_fake_raw
-from vportfolio.params import BENCHMARK, RISK_FREE, RISK_FREE, UNIVERSE
+from vportfolio.params import BENCHMARK, RISK_FREE, UNIVERSE
 
 # split_prices
 def test_split_prices():
