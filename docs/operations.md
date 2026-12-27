@@ -88,3 +88,15 @@ The server is free only within these limits:
 - no snapshots
 - check Billing → Reports occasionally: the total should be €0.00 after the free-tier credit
 - a €1 budget alert is set on the project
+
+## Dashboard
+
+- The page lives in `dashboard/` and is published by GitHub Pages (`.github/workflows/pages.yml`)
+    x it is republished only when `dashboard/` changes on `main`; it can also be started by hand from the Actions tab
+- Its data is `summary.json`, written by the daily job (`vportfolio/summary.py`) and pushed by the server to the `dashboard-data` branch
+    x the page reads it at every visit, so new data appears without republishing
+    x the server pushes with a deploy key that opens only this repo (`~/.ssh/deploy_dashboard`, listed under Settings → Deploy keys)
+    x never merge `dashboard-data` into `main`
+- If the page shows old data
+    x check the latest commit on the `dashboard-data` branch
+    x on the server, look for "publish" in `logs/deploy.log`
