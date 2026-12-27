@@ -51,9 +51,6 @@ def data_pipeline(raw):
 
 # Will run the three functions and not save anything in case there is an error
 ## Returns the dataframe of problems, if any, or the downloaded raw data if everything is fine
-def live_path(run_date, folder = LIVE_RAW):
-    return folder / f"yahoo_prices_{run_date}.parquet"
-
 def download_pipeline(run_date, start = DATA_START, folder = LIVE_RAW, download = data.download_raw):
     path = data.live_path(run_date, folder)
     if path.exists():
