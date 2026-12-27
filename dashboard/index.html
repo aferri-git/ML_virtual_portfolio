@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ML Virtual Portfolio: live record</title>
+  <meta name="description" content="A pre-registered allocation experiment, running on live prices since 1 December 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+
+    <header class="masthead">
+      <p class="project"><a href="https://github.com/aferri-git/ML_virtual_portfolio">ML Virtual Portfolio</a></p>
+      <h1>Three allocations, fixed in advance, running on live prices.</h1>
+      <p class="standfirst">
+        A portfolio built with Nested Clustered Optimisation, tested against an equal-weight portfolio
+        and a classic 60/40. All three follow rules written down before the first trade, rebalance once a month,
+        and pay trading costs. Nothing is backfilled or revised.
+      </p>
+      <p class="status" id="status">Loading the latest record</p>
+    </header>
+
+    <section class="figure figure-hero" aria-labelledby="fig1">
+      <h2 id="fig1"><span class="fig-no">Fig. 1</span>Value of 1 invested at the live start</h2>
+      <div class="legend" data-legend></div>
+      <div class="chart" id="nav-chart" role="img" aria-label="Line chart of the value of each portfolio since the live start"></div>
+      <p class="caption">Closing value each trading day, after trading costs. Dotted vertical lines mark the monthly rebalances.</p>
+    </section>
+
+    <section class="block" aria-labelledby="perf">
+      <h2 id="perf">Since the start</h2>
+      <table class="numbers" id="metrics">
+        <thead>
+          <tr>
+            <th scope="col">Portfolio</th>
+            <th scope="col">Return</th>
+            <th scope="col">Max drawdown</th>
+            <th scope="col" class="hide-small">Return, annualised</th>
+            <th scope="col" class="hide-small">Volatility</th>
+            <th scope="col" class="hide-small">Sharpe</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="note" id="metrics-note"></p>
+    </section>
+
+    <section class="figure" aria-labelledby="fig2">
+      <h2 id="fig2"><span class="fig-no">Fig. 2</span>Fall from the previous high</h2>
+      <div class="legend" data-legend></div>
+      <div class="chart" id="dd-chart" role="img" aria-label="Line chart of each portfolio's drawdown since the live start"></div>
+      <p class="caption">How far each portfolio stands below its best value so far. Zero means a new high.</p>
+    </section>
+
+    <section class="figure" aria-labelledby="fig3">
+      <h2 id="fig3"><span class="fig-no">Fig. 3</span>What each portfolio holds today</h2>
+      <div class="switch" id="alloc-switch" role="group" aria-label="Choose a portfolio"></div>
+      <div class="chart" id="alloc-chart"></div>
+      <p class="caption">Weights at the latest close. They drift with prices between rebalances.</p>
+    </section>
+
+    <section class="block" aria-labelledby="trades-title">
+      <h2 id="trades-title">Latest rebalance</h2>
+      <p class="note" id="trades-date"></p>
+      <table class="numbers" id="trades">
+        <thead>
+          <tr>
+            <th scope="col">ETF</th>
+            <th scope="col" class="hide-small">Weight before</th>
+            <th scope="col">Weight after</th>
+            <th scope="col">Change</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="block research" aria-labelledby="research">
+      <h2 id="research">What is being tested</h2>
+      <p>
+        The research question was whether NCO, applied to a denoised correlation matrix of 21 ETFs, beats simple
+        benchmarks once the number of strategies tried is accounted for. In the research period (2005 to 2021) it
+        was chosen for the holdout by a rule fixed in advance. On the holdout (2022 to 2026) it had the smallest
+        drawdown but a negative excess return, and the hypothesis was rejected.
+      </p>
+      <p>
+        The live record continues the experiment on prices nobody has seen yet, with the same settings and costs.
+      </p>
+      <ul class="links">
+        <li><a href="https://github.com/aferri-git/ML_virtual_portfolio#readme">Project overview</a></li>
+        <li><a href="https://github.com/aferri-git/ML_virtual_portfolio/blob/main/docs/pre_registration.md">Pre-registration</a></li>
+        <li><a href="https://github.com/aferri-git/ML_virtual_portfolio/blob/main/docs/decision_log.md">Decision log</a></li>
+        <li><a href="https://github.com/aferri-git/ML_virtual_portfolio/blob/main/docs/operations.md">How it runs</a></li>
+      </ul>
+    </section>
+
+    <footer class="colophon">
+      <p>
+        Paper portfolios: no real money is invested. Prices from Yahoo Finance, updated every US trading day.
+        Built by Antonio Ferri.
+      </p>
+    </footer>
+
+  </main>
+  <div class="tooltip" id="tooltip" role="status" aria-live="polite" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
