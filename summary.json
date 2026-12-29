@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-29",
  "live_start": "2026-12-01",
  "portfolios": {
   "equal_weights": {
@@ -75,38 +75,42 @@
     [
      "2026-12-24",
      0.994824
+    ],
+    [
+     "2026-12-28",
+     0.992557
     ]
    ],
    "metrics": {
-    "ann_return": -0.070077,
-    "ann_vol": 0.074054,
-    "sharpe": -1.521721,
+    "ann_return": -0.094341,
+    "ann_vol": 0.072336,
+    "sharpe": -1.925157,
     "max_drawdown": -0.022864,
-    "cum_return": -0.005176,
-    "days": 18.0
+    "cum_return": -0.007443,
+    "days": 19.0
    },
    "holdings": {
     "SPY": 0.0483,
     "QQQ": 0.0493,
-    "IWM": 0.047,
-    "EFA": 0.0479,
-    "EEM": 0.046,
-    "TLT": 0.0475,
-    "IEF": 0.0479,
-    "SHY": 0.0479,
-    "TIP": 0.0476,
+    "IWM": 0.0469,
+    "EFA": 0.0478,
+    "EEM": 0.0458,
+    "TLT": 0.0476,
+    "IEF": 0.048,
+    "SHY": 0.048,
+    "TIP": 0.0477,
     "LQD": 0.048,
     "HYG": 0.0482,
-    "EMB": 0.048,
-    "EMLC": 0.0479,
-    "GLD": 0.0477,
-    "DBC": 0.0454,
-    "XLE": 0.0472,
-    "VNQ": 0.0496,
-    "UUP": 0.0476,
-    "FXY": 0.0472,
-    "FXA": 0.047,
-    "FXF": 0.0468
+    "EMB": 0.0481,
+    "EMLC": 0.0477,
+    "GLD": 0.0474,
+    "DBC": 0.0451,
+    "XLE": 0.0475,
+    "VNQ": 0.0497,
+    "UUP": 0.0479,
+    "FXY": 0.0471,
+    "FXA": 0.0471,
+    "FXF": 0.0467
    }
   },
   "nco": {
@@ -182,31 +186,35 @@
     [
      "2026-12-24",
      0.998388
+    ],
+    [
+     "2026-12-28",
+     0.997947
     ]
    ],
    "metrics": {
-    "ann_return": -0.022336,
-    "ann_vol": 0.020589,
-    "sharpe": -3.158256,
+    "ann_return": -0.026895,
+    "ann_vol": 0.02005,
+    "sharpe": -3.477853,
     "max_drawdown": -0.004248,
-    "cum_return": -0.001612,
-    "days": 18.0
+    "cum_return": -0.002053,
+    "days": 19.0
    },
    "holdings": {
-    "EFA": 0.0372,
+    "EFA": 0.0371,
     "IEF": 0.0512,
-    "SHY": 0.2006,
-    "TIP": 0.1992,
+    "SHY": 0.2007,
+    "TIP": 0.1994,
     "LQD": 0.0022,
-    "HYG": 0.2016,
+    "HYG": 0.2015,
     "EMB": 0.0227,
-    "EMLC": 0.0692,
-    "DBC": 0.0119,
-    "VNQ": 0.0075,
-    "UUP": 0.1508,
+    "EMLC": 0.0688,
+    "DBC": 0.0118,
+    "VNQ": 0.0076,
+    "UUP": 0.1514,
     "FXY": 0.0126,
     "FXA": 0.0075,
-    "FXF": 0.0258
+    "FXF": 0.0257
    }
   },
   "sixty_forty": {
@@ -282,277 +290,281 @@
     [
      "2026-12-24",
      1.006157
+    ],
+    [
+     "2026-12-28",
+     1.004597
     ]
    ],
    "metrics": {
-    "ann_return": 0.089728,
-    "ann_vol": 0.118301,
-    "sharpe": 0.421996,
+    "ann_return": 0.062714,
+    "ann_vol": 0.11518,
+    "sharpe": 0.212371,
     "max_drawdown": -0.036049,
-    "cum_return": 0.006157,
-    "days": 18.0
+    "cum_return": 0.004597,
+    "days": 19.0
    },
    "holdings": {
-    "SPY": 0.602,
-    "AGG": 0.398
+    "SPY": 0.6016,
+    "AGG": 0.3984
    }
   }
  },
  "last_trades": [
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "equal_weights",
    "ticker": "DBC",
    "before": 0.0,
    "after": 0.0476
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "equal_weights",
    "ticker": "EEM",
    "before": 0.0,
    "after": 0.0476
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "equal_weights",
    "ticker": "EFA",
    "before": 0.0,
    "after": 0.0476
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "equal_weights",
    "ticker": "EMB",
    "before": 0.0,
    "after": 0.0476
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "equal_weights",
    "ticker": "EMLC",
    "before": 0.0,
    "after": 0.0476
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "equal_weights",
    "ticker": "FXA",
    "before": 0.0,
    "after": 0.0476
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "equal_weights",
    "ticker": "FXF",
    "before": 0.0,
    "after": 0.0476
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "equal_weights",
    "ticker": "FXY",
    "before": 0.0,
    "after": 0.0476
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "equal_weights",
    "ticker": "GLD",
    "before": 0.0,
    "after": 0.0476
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "equal_weights",
    "ticker": "HYG",
    "before": 0.0,
    "after": 0.0476
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "equal_weights",
    "ticker": "IEF",
    "before": 0.0,
    "after": 0.0476
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "equal_weights",
    "ticker": "IWM",
    "before": 0.0,
    "after": 0.0476
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "equal_weights",
    "ticker": "LQD",
    "before": 0.0,
    "after": 0.0476
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "equal_weights",
    "ticker": "QQQ",
    "before": 0.0,
    "after": 0.0476
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "equal_weights",
    "ticker": "SHY",
    "before": 0.0,
    "after": 0.0476
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "equal_weights",
    "ticker": "SPY",
    "before": 0.0,
    "after": 0.0476
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "equal_weights",
    "ticker": "TIP",
    "before": 0.0,
    "after": 0.0476
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "equal_weights",
    "ticker": "TLT",
    "before": 0.0,
    "after": 0.0476
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "equal_weights",
    "ticker": "UUP",
    "before": 0.0,
    "after": 0.0476
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "equal_weights",
    "ticker": "VNQ",
    "before": 0.0,
    "after": 0.0476
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "equal_weights",
    "ticker": "XLE",
    "before": 0.0,
    "after": 0.0476
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "nco",
    "ticker": "DBC",
    "before": 0.0,
    "after": 0.0125
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "nco",
    "ticker": "EFA",
    "before": 0.0,
    "after": 0.0371
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "nco",
    "ticker": "EMB",
    "before": 0.0,
    "after": 0.0226
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "nco",
    "ticker": "EMLC",
    "before": 0.0,
    "after": 0.069
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "nco",
    "ticker": "FXA",
    "before": 0.0,
    "after": 0.0076
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "nco",
    "ticker": "FXF",
    "before": 0.0,
    "after": 0.0263
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "nco",
    "ticker": "FXY",
    "before": 0.0,
    "after": 0.0128
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "nco",
    "ticker": "HYG",
    "before": 0.0,
    "after": 0.2
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "nco",
    "ticker": "IEF",
    "before": 0.0,
    "after": 0.0511
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "nco",
    "ticker": "LQD",
    "before": 0.0,
    "after": 0.0022
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "nco",
    "ticker": "SHY",
    "before": 0.0,
    "after": 0.2
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "nco",
    "ticker": "TIP",
    "before": 0.0,
    "after": 0.2
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "nco",
    "ticker": "UUP",
    "before": 0.0,
    "after": 0.1515
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "nco",
    "ticker": "VNQ",
    "before": 0.0,
    "after": 0.0073
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "sixty_forty",
    "ticker": "AGG",
    "before": 0.0,
    "after": 0.4
   },
   {
-   "date": "2026-12-01 00:00:00",
+   "date": "2026-12-01",
    "portfolio": "sixty_forty",
    "ticker": "SPY",
    "before": 0.0,
